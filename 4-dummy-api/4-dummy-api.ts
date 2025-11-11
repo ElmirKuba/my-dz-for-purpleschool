@@ -216,17 +216,19 @@ export interface ResultUsers {
 // --------------------------------------------------------
 
 /** Результат запроса пользователей */
-try {
-  const responseUsers = axios.request<ResultUsers | unknown>({
-    url: 'https://dummyjson.com/users',
-    method: 'GET',
-  });
+(async () => {
+  try {
+    const responseUsers = await axios.request<ResultUsers | unknown>({
+      url: 'https://dummyjson.com/users',
+      method: 'GET',
+    });
 
-  if (!responseUsers) {
-    throw responseUsers;
+    if (!responseUsers) {
+      throw responseUsers;
+    }
+
+    console.log(responseUsers);
+  } catch (e: unknown) {
+    console.log('Ошибка при запросе пользователей:', e);
   }
-
-  console.log(responseUsers);
-} catch (e: unknown) {
-  console.log('Ошибка при запросе пользователей:', e);
-}
+})();
