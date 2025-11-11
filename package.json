@@ -9,6 +9,10 @@
   "author": "ElmirKuba",
   "license": "ISC",
   "devDependencies": {
+    "@types/axios": "^0.14.4",
     "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "axios": "^1.13.2"
   }
 }
